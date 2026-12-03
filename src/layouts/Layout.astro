@@ -64,38 +64,9 @@ const { title } = Astro.props;
   </head>
   <body>
     <Header />
-
     <main>
       <slot />
     </main>
   </body>
 </html>
 
-<style is:global>
-  html {
-    font-family: system-ui, sans-serif;
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  main {
-    background: rgb(2, 0, 36);
-    background: linear-gradient(
-      180deg,
-      rgba(2, 0, 36, 1) 0%,
-      rgba(55, 98, 215, 1) 0%,
-      rgba(2, 30, 66, 1) 0%,
-      rgba(1, 8, 17, 1) 0%,
-      rgba(67, 13, 173, 1) 0%,
-      rgba(151, 1, 140, 1) 100%,
-      rgba(154, 1, 139, 1) 100%,
-      rgba(0, 12, 23, 1) 100%,
-      rgba(2, 50, 87, 1) 100%
-    );
-  }
-</style>
