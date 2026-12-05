@@ -1,0 +1,59 @@
+---
+import SectionTitle from "./SectionTitle.astro";
+---
+
+<section id="contacto" class="bg-surface py-20 lg:py-24">
+  <div class="container-section mx-auto grid gap-12 px-5 lg:grid-cols-2 lg:items-center lg:px-8">
+    <div>
+      <SectionTitle title="¿Qué estás soñando celebrar?" subtitle="Hagámoslo especial"/>
+      <p class="text-ink/80 mt-5 max-w-lg leading-relaxed">
+        Estamos listas para escucharte. Escríbenos y conversemos sobre la decoración ideal para tu fecha especial.
+      </p>
+    </div>
+    <div class="bg-paper rounded-3xl p-8 shadow-lg sm:p-10">
+      <p class="text-2xl">Especemos a crear ✦</p>
+      <p class="text-ink/80 text-sm">Cuéntanos un poquito sobre tu evento.</p>
+
+      <form id="contact-form" class="mt-7 grid gap-4" autocomplete="off">
+        <label class="grid gap-2 text-sm font-semibold">
+          Tu nombre
+          <input 
+            type="text" 
+            name="name" 
+            required 
+            placeholder="¿Cómo te llamas?" 
+            class="rounded-xl border border-night/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose"/>
+        </label>
+        <label class="grid gap-2 text-sm font-semibold">
+          ¿Qué quieres celebrar?
+          <select name="event" class="rounded-xl border border-night/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose">
+            <option>Cumpleaños</option>
+            <option>Boda</option>
+            <option>Sorpresa o detalles</option>
+            <option>Otro evento</option>
+          </select>
+        </label>
+        <label class="grid gap-2 text-sm font-semibold">
+          Cuéntanos tu idea
+          <textarea name="message" rows="3" placeholder="Fecha, temática, colores..." class="resize-y min-h-32 max-h-128 rounded-xl border border-night/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose"></textarea>
+        </label>
+        <button type="submit" class="mt-2 rounded-full bg-plum px-6 py-3.5 text-sm font-bold text-paper transition hover:bg-rose cursor-pointer">Enviar por WhatsApp ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+    e.preventDefault()
+    const phone = "51926262124"
+
+    if (!(e.currentTarget instanceof HTMLFormElement)) return 
+
+    const data = new FormData(e.currentTarget)
+
+    const message = `Hola MagicSky, soy ${data.get("name")}. Me gustaría consultar por: ${data.get("event")}. Mi idea: ${data.get("message")}`
+
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener noreferer")
+  })
+</script>
