@@ -1,10 +1,25 @@
 ---
 import SectionTitle from "./SectionTitle.astro";
-import { TestimonialSlider } from "./TestimonialSlider.jsx";
+import TestimonialItem from "./TestimonialItem.astro";
 ---
 
-<section class="max-w-[1200px] mx-auto pb-6" id="testimonios">
-  <SectionTitle title="Testimonios" subtitle="Trabajamos juntos" />
+<section id="testimonios" class="border-y border-night/20 bg-surface py-20 lg:py-24">
+  <div class="container-section mx-auto px-5 text-center lg:px-8">
+    <SectionTitle title="Lo que dicen nuestros clientes" subtitle="Palabras que nos inspiran" />
 
-  <TestimonialSlider client:visible />
+    <div class="grid gap-2 w-full lg:grid-cols-2">
+      <TestimonialItem 
+        description="¡Excelente servicio! La decoración de mi boda fue simplemente perfecta. Cada detalle estaba cuidadosamente pensado y superó nuestras expectativas. ¡Recomiendo Magic Sky a todos los que buscan hacer de su evento algo inolvidable!"
+        imgSrc="/images/cliente1.jpeg"
+        imgAlt="Cliente Briyitte Guarniz"
+        name="Briyitte Guarniz"
+      />
+      <TestimonialItem 
+        description="Cada detalle fue cuidadosamente pensado y ejecutado, creando una atmósfera mágica y llena de alegría. Desde los colores vibrantes hasta los adornos temáticos, todo estaba perfectamente coordinado. Sin duda, la decoración fue uno de los puntos más destacados de la fiesta y creó un ambiente inolvidable para todos los invitados."
+        imgSrc="/galery/8.jpeg"
+        imgAlt="Cliente Jheison"
+        name="Jheison"
+      />
+    </div>
+  </div>
 </section>

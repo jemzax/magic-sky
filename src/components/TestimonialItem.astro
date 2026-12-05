@@ -1,0 +1,24 @@
+---
+interface Props {
+  description: string
+  imgSrc: string
+  imgAlt: string
+  name: string
+}
+
+const { description, imgSrc, imgAlt, name } = Astro.props
+---
+
+<div class="bg-paper mx-auto mt-12 max-w-3xl rounded-3xl px-7 py-10 shadow-lg sm:px-14 sm:py-14">
+  <div class="text-5xl leading-none text-rose">“</div>
+  <blockquote class="mx-auto mt-3 max-w-2xl text-xl leading-relaxed sm:text-2xl">
+    { description }
+  </blockquote>
+  <div class="mt-8 flex items-center justify-center gap-3">
+    <img src={ imgSrc } alt={ imgAlt } class="w-12 h-12 rounded-full object-cover">
+    <div class="text-start">
+      <p class="text-sm font-bold">{ name }</p>
+      <p class="text-ink/80 text-xs">Cliente MagicSky</p>
+    </div>
+  </div>
+</div>
