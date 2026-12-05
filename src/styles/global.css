@@ -10,6 +10,7 @@
   --color-night: var(--night);
   --color-panel: var(--panel);
   --color-mauve: var(--mauve);
+  --color-surface: var(--surface);
 }
 
 @utility container-section {
