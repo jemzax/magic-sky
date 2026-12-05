@@ -15,5 +15,5 @@ const { class: className, imgSrc, imgAlt } = Astro.props;
     ${className}
   `}
 >
-  <img class="w-full h-full object-cover" src={ imgSrc } alt={ imgAlt } />
+  <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src={ imgSrc } alt={ imgAlt } />
 </a>
