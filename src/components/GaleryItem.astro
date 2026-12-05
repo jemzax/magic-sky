@@ -1,13 +1,19 @@
 ---
-const { src, alt } = Astro.props;
+interface Props {
+  class?: string
+  imgSrc: string
+  imgAlt: string
+}
+
+const { class: className, imgSrc, imgAlt } = Astro.props;
 ---
 
-<div
+<a
+  href="#contacto"
   class={`
-        rounded-xl overflow-hidden shadow-lg shadow-rose-500/30
-        md:grayscale md:hover:grayscale-0 transition duration-300
-        ${Astro.props.class}
-      `}
+    group relative overflow-hidden rounded-2xl
+    ${className}
+  `}
 >
-  <img class="object-cover w-full h-full" src={src} alt={alt} />
-</div>
+  <img class="w-full h-full object-cover" src={ imgSrc } alt={ imgAlt } />
+</a>
