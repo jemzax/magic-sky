@@ -1,18 +1,23 @@
 ---
-const { src, name, href } = Astro.props;
+interface Props {
+  imgSrc: string
+  name: string
+  role: string
+  description: string
+}
+
+const { imgSrc, name, role, description } = Astro.props
 ---
 
-<section>
-  <a href={href} target="_blank" rel="noreferrer noopenner">
-    <img
-      src={src}
-      alt={name}
-      class="w-[200px] h-[200px] object-cover mx-auto rounded-full"
-      title={name}
-    />
-  </a>
-  <h4 class="text-center font-bold text-xl text-[#00FFF0] mt-2">
-    {name}
-  </h4>
-  <slot />
-</section>
+<article class="text-center">
+  <div class="mx-auto w-64 h-64 overflow-hidden rounded-full bg-night/10 p-2">
+    <img src={imgSrc} alt={`Retrato de ${name}`} class="w-full h-full rounded-full object-cover">
+  </div>
+  <h3 class="mt-6 text-2xl">{ name }</h3>
+  <p class="mt-1 text-sm font-bold uppercase tracking-widest text-rose">
+    { role }
+  </p>
+  <p class="text-ink/80 mx-auto mt-4 max-w-sm text-sm leading-6">
+    { description }
+  </p>
+</article>
