@@ -22,22 +22,22 @@ import SectionTitle from "./SectionTitle.astro";
             name="name" 
             required 
             placeholder="¿Cómo te llamas?" 
-            class="rounded-xl border border-night/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose"/>
+            class="rounded-xl border border-ink/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose"/>
         </label>
         <label class="grid gap-2 text-sm font-semibold">
           ¿Qué quieres celebrar?
-          <select name="event" class="rounded-xl border border-night/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose">
-            <option>Cumpleaños</option>
-            <option>Boda</option>
-            <option>Sorpresa o detalles</option>
-            <option>Otro evento</option>
+          <select name="event" class="rounded-xl border border-ink/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose">
+            <option class="bg-paper text-ink">Cumpleaños</option>
+            <option class="bg-paper text-ink">Boda</option>
+            <option class="bg-paper text-ink">Sorpresa o detalles</option>
+            <option class="bg-paper text-ink">Otro evento</option>
           </select>
         </label>
         <label class="grid gap-2 text-sm font-semibold">
           Cuéntanos tu idea
-          <textarea name="message" rows="3" placeholder="Fecha, temática, colores..." class="resize-y min-h-32 max-h-128 rounded-xl border border-night/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose"></textarea>
+          <textarea name="message" rows="3" placeholder="Fecha, temática, colores..." class="resize-y min-h-32 max-h-128 rounded-xl border border-ink/20 bg-transparent px-4 py-3 font-normal outline-none transition focus:border-rose"></textarea>
         </label>
-        <button type="submit" class="mt-2 rounded-full bg-plum px-6 py-3.5 text-sm font-bold text-paper transition hover:bg-rose cursor-pointer">Enviar por WhatsApp ↗</button>
+        <button type="submit" class="mt-2 rounded-full bg-plum px-6 py-3.5 text-sm font-bold text-light transition hover:bg-rose cursor-pointer">Enviar por WhatsApp ↗</button>
       </form>
     </div>
   </div>

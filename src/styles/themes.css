@@ -5,7 +5,21 @@
   --rose: #d85c9b;
   --champagne: #c9a46a;
   --night: #17131a;
+  --light: #faf7f4;
   --panel: #241d28;
   --mauve: #c18ab5;
   --surface: #f3ecef;
+}
+
+[data-theme="dark"] {
+  --ink: #faf7f4;
+  --paper: #302832;
+  --plum: #8d477e;
+  --rose: #f769b0;
+  --champagne: #c9a46a;
+  --night: #17131a;
+  --light: #faf7f4;
+  --panel: #cac9ca;
+  --mauve: #e067c6;
+  --surface: #2b2a2a;
 }

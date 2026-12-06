@@ -1,11 +1,11 @@
 <header class="sticky inset-x-0 top-0 z-30 bg-plum/80 backdrop-blur-sm">
   <nav class="container-section mx-auto flex items-center justify-between px-5 py-5 lg:px-8">
-    <a href="#inicio" class="text-2xl font-bold tracking-tight text-paper">
+    <a href="#inicio" class="text-2xl font-bold tracking-tight text-light">
       Magic 
       <span class="text-rose">Sky</span>
-      <span class="ml-1 align-top text-xs tracking-widest text-paper/70">EVENTOS</span>
+      <span class="ml-1 align-top text-xs tracking-widest text-light/70">EVENTOS</span>
     </a>
-    <div class="hidden items-center gap-8 text-sm font-medium text-paper/90 md:flex">
+    <div class="hidden items-center gap-8 text-sm font-medium text-light/90 md:flex">
       <a href="#servicios" class="hover:text-mauve/90">Servicios</a>
       <a href="#galeria" class="hover:text-mauve/90">Galería</a>
       <a href="#nosotras" class="hover:text-mauve/90">Nosotras</a>
@@ -16,19 +16,19 @@
     <div class="flex items-center gap-2">
       <button 
         id="theme-toggle" 
-        class="grid w-10 h-10 place-items-center rounded-full border border-solid border-paper/30 text-paper cursor-pointer transition hover:bg-paper/15"
+        class="grid w-10 h-10 place-items-center rounded-full border border-solid border-light/30 text-light cursor-pointer transition hover:bg-light/15"
       >
         <svg id="themeIcon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
       </button>
       <button 
         id="menu-toggle" 
-        class="grid w-10 h-10 place-items-center rounded-full border border-solid border-paper/30 text-paper cursor-pointer md:hidden"
+        class="grid w-10 h-10 place-items-center rounded-full border border-solid border-light/30 text-light cursor-pointer md:hidden"
       >
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </nav>
-  <div id="mobile-menu" class="absolute inset-x-0 invisible opacity-0 mx-4 p-4 rounded-2xl border border-paper/20 bg-panel/95 text-sm text-paper shadow-xl backdrop-blur transition-all duration-300 md:hidden">
+  <div id="mobile-menu" class="absolute inset-x-0 invisible opacity-0 mx-4 p-4 rounded-2xl border border-light/20 bg-panel/95 text-sm text-light shadow-xl backdrop-blur transition-all duration-300 md:hidden">
     <div class="grid gap-3">
       <a href="#servicios" class="hover:text-mauve/90">Servicios</a>
       <a href="#galeria" class="hover:text-mauve/90">Galería</a>
@@ -49,6 +49,24 @@
 <script>
   const $mobileMenu = document.querySelector("#mobile-menu")
 
+  function toggleTheme() {
+    const currenTheme = document.documentElement.dataset.theme
+
+    const newTheme = currenTheme === "dark" ? "light" : "dark"
+
+    document.documentElement.dataset.theme = newTheme
+
+    localStorage.setItem("theme", newTheme)
+
+    updateThemeIcon(newTheme)
+  }
+
+  function updateThemeIcon(theme: string) {
+    document.querySelector("#theme-toggle svg")!.innerHTML = theme === "dark"
+      ? '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+  }
+
   document.addEventListener("click", (e) => {
     if (!(e.target instanceof Element)) return
 
@@ -58,6 +76,10 @@
 
     if (e.target.closest("#mobile-menu a")) {
       $mobileMenu?.classList.remove("show-menu")
+    }
+
+    if (e.target.closest("#theme-toggle")) {
+      toggleTheme()
     }
   })
 </script>
